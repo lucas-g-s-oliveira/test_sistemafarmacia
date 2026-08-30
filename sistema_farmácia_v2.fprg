@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="sistema_farm&#225;cia_v2"/>
+        <attribute name="authors" value="Usuario"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-08-29 10:59:26 "/>
+        <attribute name="created" value="VXN1YXJpbztERVNLVE9QLUNOS01QSlQ7MjAyNi0wOC0yOTsiMDc6NTU6MTUgIjszMDY5"/>
+        <attribute name="edited" value="VXN1YXJpbztERVNLVE9QLUNOS01QSlQ7MjAyNi0wOC0yOTsiMDk6NTQ6NDAgIjsxOzEwNzI2MjkzODU7VU5TMDdEVDk4OTEzOzIwMjYtMDgtMjY7IjA5OjA3OjAyICI7U2lzdGVtYSBGYXJtw6FjaWEuZnByZzs3OTM4"/>
+        <attribute name="edited" value="VXN1YXJpbztERVNLVE9QLUNOS01QSlQ7MjAyNi0wOC0yOTsiMTA6NTk6MjYgIjs2OzMxODI="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="remediocliente" type="String" array="False" size=""/>
+            <declare name="compracontinua" type="String" array="False" size=""/>
+            <declare name="estoquevenvanse, estoquemounjaro, estoquedipirona" type="Integer" array="False" size=""/>
+            <declare name="tarja" type="String" array="False" size=""/>
+            <declare name="receita" type="String" array="False" size=""/>
+            <declare name="precoremedio" type="Real" array="False" size=""/>
+            <declare name="remedioscadastrados01, remedioscadastrados02, remedioscadastrados03" type="String" array="False" size=""/>
+            <assign variable="remedioscadastrados01" expression="&quot;venvanse&quot;"/>
+            <assign variable="remedioscadastrados02" expression="&quot;mounjaro&quot;"/>
+            <declare name="cpf" type="String" array="False" size=""/>
+            <assign variable="precoremedio" expression="50"/>
+            <assign variable="remedioscadastrados03" expression="&quot;dipirona&quot;"/>
+            <assign variable="estoquevenvanse" expression="48"/>
+            <assign variable="estoquemounjaro" expression="34"/>
+            <assign variable="estoquedipirona" expression="89"/>
+            <declare name="precototal" type="Real" array="False" size=""/>
+            <declare name="jaseicpf" type="Integer" array="False" size=""/>
+            <assign variable="jaseicpf" expression="0"/>
+            <assign variable="precototal" expression="0"/>
+            <do expression="compracontinua = &quot;S&quot; or compracontinua = &quot;s&quot;">
+                <output expression="&quot;Digite o nome do rem&#233;dio:&quot;" newline="True"/>
+                <input variable="remediocliente"/>
+                <while expression="remediocliente &lt;&gt; remedioscadastrados01 and&#13;&#10;remediocliente &lt;&gt; remedioscadastrados02 and&#13;&#10;remediocliente &lt;&gt; remedioscadastrados03">
+                    <output expression="&quot;Medicamento n&#227;o registrado&quot;" newline="True"/>
+                    <output expression="&quot;Digite o nome do rem&#233;dio:&quot;" newline="True"/>
+                    <input variable="remediocliente"/>
+                </while>
+                <output expression="&quot;Verificando estoque...Ok&quot;" newline="True"/>
+                <output expression="&quot;&#233; tarja preta? responda com (S) ou (N)&quot;" newline="True"/>
+                <input variable="tarja"/>
+                <if expression="tarja = &quot;S&quot;">
+                    <then>
+                        <output expression="&quot;E voce tem receita? responda com (S) ou (N)&quot;" newline="True"/>
+                        <input variable="receita"/>
+                        <if expression="receita = &quot;S&quot;">
+                            <then/>
+                            <else>
+                                <output expression="&quot;Venda Bloqueada&quot;" newline="True"/>
+                                <breakpoint expression="" always="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="jaseicpf = 0">
+                    <then>
+                        <output expression="&quot;Tem cpf cadastrado?&quot;" newline="True"/>
+                        <input variable="cpf"/>
+                        <if expression="cpf = &quot;S&quot;">
+                            <then>
+                                <output expression="&quot;Voce ganhou desconto de 10%OFF&quot;" newline="True"/>
+                                <assign variable="jaseicpf" expression="1"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+                <assign variable="precototal" expression="precototal + precoremedio"/>
+                <output expression="&quot;Continuar comprando?&quot;" newline="True"/>
+                <input variable="compracontinua"/>
+            </do>
+            <if expression="jaseicpf &gt;= 1">
+                <then>
+                    <assign variable="precototal" expression="precototal * 0.9"/>
+                </then>
+                <else/>
+            </if>
+            <output expression="&quot;Venda finalizada, o total da compra deu: &quot; &amp;precototal" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

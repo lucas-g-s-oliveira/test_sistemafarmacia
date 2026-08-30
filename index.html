@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmácia Pro — Atendimento</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-window">
+    <header class="titlebar"><span class="app-icon">✚</span><span>Farmácia Pro — Terminal de Atendimento</span><div class="window-actions"><button aria-label="Minimizar">—</button><button aria-label="Maximizar">□</button><button aria-label="Fechar">×</button></div></header>
+    <div class="appbar"><div><strong>ATENDIMENTO</strong><span class="separator">|</span><span>Caixa 01</span></div><div class="appbar-right"><span class="operator">Atendente: <b>ADMIN</b></span><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">☾ Tema escuro</button></div></div>
+    <section class="workspace">
+      <div class="page-heading"><div><p class="eyebrow">ROTINA DE VENDA</p><h1>Registrar venda de medicamento</h1><p class="subtitle">Preencha os dados abaixo para verificar as condições da venda.</p></div><div class="clock" id="clock">--:--</div></div>
+      <div class="flow-steps" aria-label="Etapas do atendimento"><div class="step active"><span>1</span><b>Medicamento</b></div><div class="step-line"></div><div class="step"><span>2</span><b>Conferência</b></div><div class="step-line"></div><div class="step"><span>3</span><b>Resultado</b></div></div>
+      <div class="layout-grid" id="checkout-layout">
+        <form id="sale-form" class="panel main-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">ETAPA 01</span><h2>Dados do medicamento</h2></div><span class="status-chip">Venda em aberto</span></div>
+          <div class="form-section"><div class="field full"><label for="nome">Nome do remédio <span>*</span></label><input id="nome" list="medicine-options" placeholder="Digite o nome comercial" autocomplete="off" autofocus><datalist id="medicine-options"><option value="Venvanse"><option value="Mounjaro"><option value="Dipirona"></datalist><small id="medicine-message">Medicamentos cadastrados: Venvanse, Mounjaro e Dipirona.</small></div><div class="three-columns"><div class="field"><label for="preco">Preço do remédio</label><div class="money-input"><span>R$</span><input id="preco" value="50,00" inputmode="decimal"></div></div><div class="field"><label for="quantidade">Quantidade</label><input id="quantidade" value="1" type="number" min="1" step="1"></div><div class="field"><label for="estoque">Estoque disponível</label><input id="estoque" value="0" type="number" min="0" readonly><small class="stock-ok" id="stock-message">● Informe um medicamento</small></div></div></div>
+          <div class="divider"></div><div class="panel-heading compact"><div><span class="panel-kicker">ETAPA 02</span><h2>Condições da venda</h2></div></div>
+          <div class="form-section conditions"><div class="field"><label for="tarja">O medicamento é tarja preta?</label><select id="tarja"><option value="N">Não</option><option value="S">Sim</option></select></div><div class="field" id="prescription-field"><label for="receita">O cliente tem receita?</label><select id="receita"><option value="S">Sim</option><option value="N">Não</option></select></div><div class="field"><label for="cpf">Cliente tem CPF cadastrado?</label><select id="cpf"><option value="N">Não</option><option id="cpf-yes-option" value="S">Sim — aplicar 10% de desconto</option></select></div></div>
+          <div class="action-row"><button type="button" class="secondary" id="clear-btn">Limpar</button><button type="submit" class="primary">Adicionar ao carrinho <span>→</span></button></div>
+        </form>
+        <aside class="side-column"><section class="panel result-panel" id="result-panel"><div class="panel-heading compact"><div><span class="panel-kicker">ETAPA 03</span><h2>Monitor da compra</h2></div></div><div id="cart-monitor" class="cart-monitor"></div><div id="result-empty" class="result-empty"><div class="empty-icon">✓</div><h3>Aguardando conferência</h3><p>O resultado da venda aparecerá aqui depois que você clicar no botão de finalização.</p></div><div id="result-content" class="result-content" hidden><div class="result-banner" id="result-banner"><span id="result-icon">✓</span><div><strong id="result-title"></strong><small id="result-detail"></small></div></div><div class="summary"><div><span>Medicamento</span><b id="summary-name">—</b></div><div><span>Preço original</span><b id="summary-original">R$ 0,00</b></div><div><span>Desconto CPF</span><b id="summary-discount">R$ 0,00</b></div><div class="total"><span>Valor final</span><b id="summary-total">R$ 0,00</b></div></div><button type="button" class="new-sale" id="new-sale-btn">＋ Iniciar nova venda</button></div></section><section class="help-box"><b>Atalho do atendente</b><p>Tarja preta sem receita bloqueia a venda automaticamente.</p></section></aside>
+      </div>
+    </section>
+    <footer class="statusbar"><span><i class="online-dot"></i> Sistema pronto</span><span>Farmácia Pro v1.0</span></footer><div id="toast" class="toast" role="status"></div>
+  </main><script src="script.js"></script>
+</body>
+</html>
