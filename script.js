@@ -49,6 +49,8 @@ function updateCpfOption() {
 function updateCartMonitor() {
   const currentName = document.getElementById('nome').value.trim();
   const subtotal = cartTotal.toFixed(2).replace('.', ',');
+  const discountValue = cpfEligible ? cartTotal * .1 : 0;
+  const liveTotal = (cartTotal - discountValue).toFixed(2).replace('.', ',');
   const discountBullet = cpfEligible
     ? '<div class="discount-bullet applied">● 10% OFF APLICADO</div>'
     : '<div class="discount-bullet">○ 10% OFF pendente até finalizar</div>';
@@ -57,7 +59,7 @@ function updateCartMonitor() {
     : '<div class="cart-empty">Nenhum item adicionado</div>';
   const next = currentName && medicines[normalizedMedicineName(currentName)]
     ? `<div class="next-item">Próximo item: <b>${currentName}</b> × ${Math.max(1, Number(quantityInput.value) || 1)}</div>` : '';
-  cartMonitor.innerHTML = `<div class="cart-items">${items}</div>${next}<div class="live-summary"><span>Subtotal</span><strong>R$ ${subtotal}</strong></div>${discountBullet}`;
+  cartMonitor.innerHTML = `<div class="cart-items">${items}</div>${next}<div class="live-summary"><span>Subtotal</span><strong>R$ ${subtotal}</strong></div>${cpfEligible ? `<div class="live-summary discounted-total"><span>Total com desconto</span><strong>R$ ${liveTotal}</strong></div>` : ''}${discountBullet}`;
 }
 
 function showToast(message) {
